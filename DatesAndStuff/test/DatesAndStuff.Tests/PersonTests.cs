@@ -12,65 +12,72 @@ public class PersonTests
         this.sut = new Person("Test Pista", 54);
     }
 
-    [Test]
-    public void GotMerried_First_NameShouldChange()
+    public class GotMarriedTests
     {
-        // Arrange
-        string newName = "Test-Eleso Pista";
-        double salaryBeforeMarriage = sut.Salary;
-        var beforeChanges = Person.Clone(sut);
+        private Person sut;
 
-        // Act
-        sut.GotMarried(newName);
+        [SetUp]
+        public void Setup()
+        {
+            this.sut = new Person("Test Pista", 54);
+        }
 
-        // Assert
-        Assert.That(sut.Name, Is.EqualTo(newName)); // act = exp
+        [Test]
+        public void FirstMarriage_ShouldChangeName()
+        {
+            string newName = "Test-Eleso Pista";
+            var beforeChanges = Person.Clone(sut);
 
-        sut.Name.Should().Be(newName);
-        sut.Should().BeEquivalentTo(beforeChanges, o => o.Excluding(p => p.Name));
+            sut.GotMarried(newName);
 
-        //sut.Salary.Should().Be(salaryBeforeMarriage);
+            sut.Name.Should().Be(newName);
+            sut.Should().BeEquivalentTo(beforeChanges, o => o.Excluding(p => p.Name));
+        }
 
-        //Assert.AreEqual(newName, sut.Name); // = (exp, act)
-        //Assert.AreEqual(salaryBeforeMarriage, sut.Salary);
+        [Test]
+        public void SecondMarriage_ShouldFail()
+        {
+            sut.GotMarried("Test-Eleso Pista");
+
+            var task = Task.Run(() => sut.GotMarried("Another Name"));
+            try { task.Wait(); } catch { }
+
+            Assert.IsTrue(task.IsFaulted);
+        }
     }
-
-    [Test]
-    public void GotMerried_Second_ShouldFail()
+    
+    public class IncreaseSalaryTests
     {
-        // Arrange
-        string newName = "Test-Eleso-Felallo Pista";
-        sut.GotMarried("");
+        private Person sut;
 
-        // Act
-        var task = Task.Run(() => sut.GotMarried(""));
-        try { task.Wait(); } catch { }
+        [SetUp]
+        public void Setup()
+        {
+            this.sut = new Person("Test Pista", 54);
+        }
 
-        // Assert
-        Assert.IsTrue(task.IsFaulted);
-    }
+        [Test]
+        public void PositiveIncrease_ShouldIncrease()
+        {
+            throw new NotImplementedException();
+        }
 
-    [Test]
-    public void IncreaseSalary_PositiveIncrease_ShouldIncrease()
-    {
-        throw new NotImplementedException();
-    }
+        [Test]
+        public void ZeroPercentIncrease_ShouldNotChange()
+        {
+            throw new NotImplementedException();
+        }
 
-    [Test]
-    public void IncreaseSalary_ZeroPercentIncrease_ShouldNotChange()
-    {
-        throw new NotImplementedException();
-    }
+        [Test]
+        public void NegativeIncrease_ShouldDecrease()
+        {
+            throw new NotImplementedException();
+        }
 
-    [Test]
-    public void IncreaseSalary_NegativeIncrease_ShouldDecrease()
-    {
-        throw new NotImplementedException();
-    }
-
-    [Test]
-    public void IncreaseSalary_SmallerThanMinusTenPerc_ShouldFail()
-    {
-        throw new NotImplementedException();
+        [Test]
+        public void SmallerThanMinusTenPercent_ShouldFail()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
