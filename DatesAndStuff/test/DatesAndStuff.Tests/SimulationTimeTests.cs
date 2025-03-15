@@ -113,15 +113,15 @@ namespace DatesAndStuff.Tests
             }
 
             [Test]
-            public void SimulationTime_NextMillisecondCalculation_WorksCorrectly()//4
+            public void SimulationTime_NextMillisecondCalculation_WorksCorrectly()//ez javitva
             {
                 var time = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
                 var expectedNext = new SimulationTime(time.ToAbsoluteDateTime().AddMilliseconds(1));
-                
                 var nextMillisecond = time.NextMillisec;
                 
-                nextMillisecond.Should().Be(expectedNext);
+                Assert.That(nextMillisecond, Is.EqualTo(expectedNext));
             }
+
         }
 
         public class AddTimeTests
