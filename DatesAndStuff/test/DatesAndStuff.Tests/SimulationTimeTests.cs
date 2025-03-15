@@ -42,9 +42,27 @@ namespace DatesAndStuff.Tests
         public class ComparisonTests
         {
             [Test]
-            public void SimulationTime_ComparisonOperations_WorkCorrectly()
+            public void SimulationTime_EqualityComparison_WorksCorrectly()
             {
-                throw new NotImplementedException();
+                var time1 = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
+                var time2 = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
+                var differentTime = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 1));
+
+                
+                Assert.AreEqual(time1, time2, "Expected both SimulationTime instances to be equal.");
+                Assert.AreNotEqual(time1, differentTime, "Expected different SimulationTime instances to be unequal.");
+            }
+
+            [Test]
+            public void SimulationTime_ComparisonOperators_WorksCorrectly()
+            {
+                var earlier = new SimulationTime(new DateTime(2025, 3, 10, 11, 59, 59));
+                var later = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
+
+                Assert.IsTrue(earlier < later, "Expected earlier time to be less than later.");
+                Assert.IsTrue(later > earlier, "Expected later time to be greater than earlier.");
+                Assert.IsTrue(earlier <= later, "Expected earlier time to be less than or equal to later.");
+                Assert.IsTrue(later >= earlier, "Expected later time to be greater than or equal to earlier.");
             }
         }
 
