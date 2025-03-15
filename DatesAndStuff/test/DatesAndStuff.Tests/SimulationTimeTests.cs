@@ -1,3 +1,4 @@
+using FluentAssertions;
 
 namespace DatesAndStuff.Tests
 {
@@ -33,9 +34,11 @@ namespace DatesAndStuff.Tests
         public class ConstructionTests
         {
             [Test]
-            public void SimulationTime_DefaultTimeIsNotCurrentTime()
+            public void SimulationTime_DefaultTimeIsNotCurrentTime()//4
             {
-                throw new NotImplementedException();
+                var now = DateTime.UtcNow;
+                var simulationTime = new SimulationTime();
+                Assert.AreNotEqual(now, simulationTime.ToAbsoluteDateTime());
             }
         }
 
@@ -87,24 +90,37 @@ namespace DatesAndStuff.Tests
             }
 
             [Test]
-            public void SimulationTime_WhenSubtractedWithAnotherSimulationTime_ShouldReturnCorrectDifference()
+            public void SimulationTime_WhenSubtractedWithAnotherSimulationTime_ShouldReturnCorrectDifference()//4
             {
-                throw new NotImplementedException();
+                var time1 = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 49));
+                var time2 = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 50));
+                
+                var difference = time2 - time1;
+                Assert.That(difference, Is.EqualTo(TimeSpan.FromSeconds(1)));
             }
         }
 
         public class MillisecondRepresentationTests
         {
             [Test]
-            public void SimulationTime_MillisecondsRepresentation_WorksCorrectly()
+            public void SimulationTime_MillisecondsRepresentation_WorksCorrectly()//4
             {
-                throw new NotImplementedException();
+                var time = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
+                
+                long milliseconds = time.TotalMilliseconds;
+                
+                Assert.AreEqual(new DateTime(2025, 3, 10, 12, 0, 0).Ticks / 10000, milliseconds, "Milliseconds representation is incorrect.");
             }
 
             [Test]
-            public void SimulationTime_NextMillisecondCalculation_WorksCorrectly()
+            public void SimulationTime_NextMillisecondCalculation_WorksCorrectly()//4
             {
-                throw new NotImplementedException();
+                var time = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
+                var expectedNext = new SimulationTime(time.ToAbsoluteDateTime().AddMilliseconds(1));
+                
+                var nextMillisecond = time.NextMillisec;
+                
+                nextMillisecond.Should().Be(expectedNext);
             }
         }
 

@@ -57,27 +57,34 @@ public class PersonTests
         }
 
         [Test]
-        public void PositiveIncrease_ShouldIncrease()
+        public void PositiveIncrease_ShouldIncrease()//4
         {
-            throw new NotImplementedException();
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(10);
+            Assert.That(sut.Salary, Is.GreaterThan(initialSalary));
         }
 
         [Test]
-        public void ZeroPercentIncrease_ShouldNotChange()
+        public void ZeroPercentIncrease_ShouldNotChange()//4
         {
-            throw new NotImplementedException();
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(0);
+            Assert.AreEqual(initialSalary, sut.Salary);
         }
 
         [Test]
         public void NegativeIncrease_ShouldDecrease()
         {
-            throw new NotImplementedException();
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(-5);
+            Assert.That(sut.Salary, Is.LessThan(initialSalary));
         }
 
         [Test]
         public void SmallerThanMinusTenPercent_ShouldFail()
         {
-            throw new NotImplementedException();
+            var exception = Assert.Throws<ArgumentException>(() => sut.IncreaseSalary(-15));
+            Assert.That(exception.Message, Is.EqualTo("Salary reduction exceeds limit"));
         }
     }
 }
