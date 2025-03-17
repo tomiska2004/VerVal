@@ -38,7 +38,8 @@ namespace DatesAndStuff.Tests
             {
                 var now = DateTime.UtcNow;
                 var simulationTime = new SimulationTime();
-                Assert.AreNotEqual(now, simulationTime.ToAbsoluteDateTime());
+
+                simulationTime.ToAbsoluteDateTime().Should().NotBe(now);
             }
         }
 
@@ -52,8 +53,8 @@ namespace DatesAndStuff.Tests
                 var differentTime = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 1));
 
                 
-                Assert.AreEqual(time1, time2, "Expected both SimulationTime instances to be equal.");
-                Assert.AreNotEqual(time1, differentTime, "Expected different SimulationTime instances to be unequal.");
+                time1.Should().Be(time2);
+                time1.Should().NotBe(differentTime);
             }
 
             [Test]
@@ -62,10 +63,10 @@ namespace DatesAndStuff.Tests
                 var earlier = new SimulationTime(new DateTime(2025, 3, 10, 11, 59, 59));
                 var later = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
 
-                Assert.IsTrue(earlier < later, "Expected earlier time to be less than later.");
-                Assert.IsTrue(later > earlier, "Expected later time to be greater than earlier.");
-                Assert.IsTrue(earlier <= later, "Expected earlier time to be less than or equal to later.");
-                Assert.IsTrue(later >= earlier, "Expected later time to be greater than or equal to earlier.");
+                (earlier < later).Should().BeTrue();
+                (later > earlier).Should().BeTrue();
+                (earlier <= later).Should().BeTrue();
+                (later >= earlier).Should().BeTrue();
             }
         }
 
@@ -86,7 +87,7 @@ namespace DatesAndStuff.Tests
                 var result = sut + ts;
                 var expectedDateTime = sut.ToAbsoluteDateTime() + ts;
 
-                Assert.AreEqual(expectedDateTime, result.ToAbsoluteDateTime());
+                result.ToAbsoluteDateTime().Should().Be(expectedDateTime);
             }
 
             [Test]
@@ -96,7 +97,7 @@ namespace DatesAndStuff.Tests
                 var time2 = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 50));
                 
                 var difference = time2 - time1;
-                Assert.That(difference, Is.EqualTo(TimeSpan.FromSeconds(1)));
+                difference.Should().Be(TimeSpan.FromSeconds(1));
             }
         }
 
@@ -109,7 +110,7 @@ namespace DatesAndStuff.Tests
                 
                 long milliseconds = time.TotalMilliseconds;
                 
-                Assert.AreEqual(new DateTime(2025, 3, 10, 12, 0, 0).Ticks / 10000, milliseconds, "Milliseconds representation is incorrect.");
+                milliseconds.Should().Be(new DateTime(2025, 3, 10, 12, 0, 0).Ticks / 10000);
             }
 
             [Test]
@@ -119,7 +120,7 @@ namespace DatesAndStuff.Tests
                 var expectedNext = new SimulationTime(time.ToAbsoluteDateTime().AddMilliseconds(1));
                 var nextMillisecond = time.NextMillisec;
                 
-                Assert.That(nextMillisecond, Is.EqualTo(expectedNext));
+                nextMillisecond.Should().Be(expectedNext);
             }
 
         }

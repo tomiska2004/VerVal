@@ -40,9 +40,8 @@ public class PersonTests
             sut.GotMarried("Test-Eleso Pista");
 
             var task = Task.Run(() => sut.GotMarried("Another Name"));
-            try { task.Wait(); } catch { }
-
-            Assert.IsTrue(task.IsFaulted);
+            task.Invoking(t => t.Wait())
+                .Should().Throw<Exception>();
         }
     }
     
@@ -61,7 +60,7 @@ public class PersonTests
         {
             var initialSalary = sut.Salary;
             sut.IncreaseSalary(10);
-            Assert.That(sut.Salary, Is.GreaterThan(initialSalary));
+            sut.Salary.Should().BeGreaterThan(initialSalary);
         }
 
         [Test]
@@ -69,7 +68,7 @@ public class PersonTests
         {
             var initialSalary = sut.Salary;
             sut.IncreaseSalary(0);
-            Assert.AreEqual(initialSalary, sut.Salary);
+            sut.Salary.Should().Be(initialSalary);
         }
 
         [Test]
@@ -77,14 +76,15 @@ public class PersonTests
         {
             var initialSalary = sut.Salary;
             sut.IncreaseSalary(-5);
-            Assert.That(sut.Salary, Is.LessThan(initialSalary));
+            sut.Salary.Should().BeLessThan(initialSalary);
         }
 
         [Test]
         public void SmallerThanMinusTenPercent_ShouldFail()
         {
-            var exception = Assert.Throws<ArgumentException>(() => sut.IncreaseSalary(-15));
-            Assert.That(exception.Message, Is.EqualTo("Salary reduction exceeds limit"));
+            sut.Invoking(s => s.IncreaseSalary(-15))
+                .Should().Throw<ArgumentException>()
+                .WithMessage("Salary reduction exceeds limit");
         }
     }
 }
