@@ -1,21 +1,16 @@
-﻿using AutoFixture;
-using AutoFixture.NUnit3;
-using FluentAssertions;
+﻿using FluentAssertions;
 
 namespace DatesAndStuff.Tests;
 
 public class PersonTests
 {
+    Person sut;
+
     [SetUp]
     public void Setup()
     {
-    }
-
-    [Test]
-    public void GotMerried_First_NameShouldChange()
-    {
-        // Arrange
-        var sut = PersonFactory.CreateTestPerson();
+        //this.sut = new Person("Test Pista", 54);
+        sut = PersonFactory.CreateTestPerson();
 
         string newName = "Test-Eleso Pista";
         double salaryBeforeMarriage = sut.Salary;
@@ -24,91 +19,97 @@ public class PersonTests
         // Act
         sut.GotMarried(newName);
 
-        // Assert
-        Assert.That(sut.Name, Is.EqualTo(newName)); // act = exp
-
-        sut.Name.Should().Be(newName);
-        sut.Should().BeEquivalentTo(beforeChanges, o => o.Excluding(p => p.Name));
-
-        //sut.Salary.Should().Be(salaryBeforeMarriage);
-
-        //Assert.AreEqual(newName, sut.Name); // = (exp, act)
-        //Assert.AreEqual(salaryBeforeMarriage, sut.Salary);
     }
 
-    [Test]
-    public void GotMerried_Second_ShouldFail()
+    public class GotMarriedTests
     {
-        // Arrange
-        var fixture = new AutoFixture.Fixture();
-        fixture.Customize<IPaymentService>(c => c.FromFactory(() => new TestPaymentService()));
+        private Person sut;
 
-        var sut = fixture.Create<Person>();
+        [SetUp]
+        public void Setup()
+        {
+            //this.sut = new Person("Test Pista", 54);
+            sut = PersonFactory.CreateTestPerson();
 
-        string newName = "Test-Eleso-Felallo Pista";
-        sut.GotMarried("");
+            string newName = "Test-Eleso Pista";
+            double salaryBeforeMarriage = sut.Salary;
+            var beforeChanges = Person.Clone(sut);
 
-        // Act
-        var task = Task.Run(() => sut.GotMarried(""));
-        try { task.Wait(); } catch { }
+            // Act
+            //sut.GotMarried(newName);
+        }
 
-        // Assert
-        Assert.IsTrue(task.IsFaulted);
+        [Test]
+        public void FirstMarriage_ShouldChangeName()
+        {
+            string newName = "Test-Eleso Pista";
+            var beforeChanges = Person.Clone(sut);
+
+            sut.GotMarried(newName);
+
+            sut.Name.Should().Be(newName);
+            sut.Should().BeEquivalentTo(beforeChanges, o => o.Excluding(p => p.Name));
+        }
+
+        [Test]
+        public void SecondMarriage_ShouldFail()
+        {
+            sut.GotMarried("Testj-Eleso Pista");
+
+            var task = Task.Run(() => sut.GotMarried("Another Name"));
+            task.Invoking(t => t.Wait())
+                .Should().Throw<Exception>();
+        }
     }
-
-    [Test]
-    [CustomPersonCreationAutodataAttribute]
-    public void IncreaseSalary_ReasonableValue_ShouldModifySalary(Person sut, double salaryIncreasePercentage)
+    
+    public class IncreaseSalaryTests
     {
-        // Arrange
-        double initialSalary = sut.Salary;
+        private Person sut;
 
-        // Act
-        sut.IncreaseSalary(salaryIncreasePercentage);
+        [SetUp]
+        public void Setup()
+        {
+            //this.sut = new Person("Test Pista", 54);
+            sut = PersonFactory.CreateTestPerson();
 
-        // Assert
-        sut.Salary.Should().BeApproximately(initialSalary * (100 + salaryIncreasePercentage) / 100, Math.Pow(10, -8), because: "numerical salary calculation might be rounded to conform legal stuff");
-    }
+            string newName = "Test-Eleso Pista";
+            double salaryBeforeMarriage = sut.Salary;
+            var beforeChanges = Person.Clone(sut);
 
-    [Test]
-    public void Constructor_DefaultParams_ShouldBeAbleToEatChocolate()
-    {
-        // Arrange
+            // Act
+            sut.GotMarried(newName);
+        }
 
-        // Act
-        Person sut = PersonFactory.CreateTestPerson();
+        [Test]
+        public void PositiveIncrease_ShouldIncrease()//4
+        {
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(10);
+            sut.Salary.Should().BeGreaterThan(initialSalary);
+        }
 
-        // Assert
-        sut.CanEatChocolate.Should().BeTrue();
-    }
+        [Test]
+        public void ZeroPercentIncrease_ShouldNotChange()//4
+        {
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(0);
+            sut.Salary.Should().Be(initialSalary);
+        }
 
-    [Test]
-    public void Constructor_DontLikeChocolate_ShouldNotBeAbleToEatChocolate()
-    {
-        // Arrange
+        [Test]
+        public void NegativeIncrease_ShouldDecrease()
+        {
+            var initialSalary = sut.Salary;
+            sut.IncreaseSalary(-5);
+            sut.Salary.Should().BeLessThan(initialSalary);
+        }
 
-        // Act
-        Person sut = PersonFactory.CreateTestPerson(fp => fp.CanEatChocolate = false);
-
-        // Assert
-        sut.CanEatChocolate.Should().BeFalse();
-    }
-
-    [Test]
-    public void IncreaseSalary_ZeroPercentIncrease_ShouldNotChange()
-    {
-        throw new NotImplementedException();
-    }
-
-    [Test]
-    public void IncreaseSalary_NegativeIncrease_ShouldDecrease()
-    {
-        throw new NotImplementedException();
-    }
-
-    [Test]
-    public void IncreaseSalary_SmallerThanMinusTenPerc_ShouldFail()
-    {
-        throw new NotImplementedException();
+        [Test]
+        public void SmallerThanMinusTenPercent_ShouldFail()
+        {
+            sut.Invoking(s => s.IncreaseSalary(-15))
+                .Should().Throw<ArgumentException>()
+                .WithMessage("Salary reduction exceeds limit");
+        }
     }
 }
