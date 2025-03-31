@@ -111,5 +111,19 @@ public class PersonTests
                 .Should().Throw<ArgumentException>()
                 .WithMessage("Salary reduction exceeds limit");
         }
+        
+        [Test]
+        [CustomPersonCreationAutodataAttribute]
+        public void IncreaseSalary_ReasonableValue_ShouldModifySalary(Person sut, double salaryIncreasePercentage)
+        {
+            // Arrange
+            double initialSalary = sut.Salary;
+
+            // Act
+            sut.IncreaseSalary(salaryIncreasePercentage);
+
+            // Assert
+            sut.Salary.Should().BeApproximately(initialSalary * (100 + salaryIncreasePercentage) / 100, Math.Pow(10, -8), because: "numerical salary calculation might be rounded to conform legal stuff");
+        }
     }
 }
