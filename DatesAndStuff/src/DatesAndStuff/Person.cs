@@ -33,7 +33,7 @@ namespace DatesAndStuff
 
         public readonly bool CanEatChocolate;
 
-        public const double SubscriptionFee = 500;
+        public const uint SubscriptionFee = 500;
 
         public Person(string name, EmploymentInformation employment, IPaymentService paymentService, LocalTaxData taxData, FoodPreferenceParams foodPreferenceParams)
         {
@@ -82,7 +82,7 @@ namespace DatesAndStuff
         public bool PerformSubsriptionPayment()
         {
             PreferredPayment.StartPayment();
-            double balance = PreferredPayment.GetBalance();
+            uint balance = PreferredPayment.GetBalance();
             
             if (balance < SubscriptionFee)
             {

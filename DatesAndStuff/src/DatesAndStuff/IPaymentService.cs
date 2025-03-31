@@ -15,7 +15,7 @@ namespace DatesAndStuff
         public void ConfirmPayment();
 
         public bool SuccessFul();
-        public double GetBalance();
+        public uint GetBalance();
         public void Cancel();
     }
 }

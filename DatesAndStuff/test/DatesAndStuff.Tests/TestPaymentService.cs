@@ -46,7 +46,7 @@ namespace DatesAndStuff.Tests
         {
             return startCallCount == 1 && specifyCallCount == 1 && confirmCallCount == 1;
         }
-        public double GetBalance()
+        public uint GetBalance()
         {
             return balance;
         }
