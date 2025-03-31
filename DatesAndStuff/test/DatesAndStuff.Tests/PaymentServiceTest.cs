@@ -19,7 +19,7 @@ namespace DatesAndStuff.Tests
              new EmploymentInformation(
                  54,
                  new Employer("RO1234567", "Valami city valami hely", "Dagobert bacsi", new List<int>() { 6201, 7210 })),
-             new TestPaymentService(),
+             new TestPaymentService(229552),
              new LocalTaxData("4367558"),
              new FoodPreferenceParams()
              {
@@ -43,10 +43,12 @@ namespace DatesAndStuff.Tests
             // Arrange
             var paymentSequence = new MockSequence();
             var paymentService = new Mock<IPaymentService>();
-
+            
             paymentService.InSequence(paymentSequence).Setup(m => m.StartPayment());
+            paymentService.InSequence(paymentSequence).Setup(m => m.GetBalance()).Returns(Person.SubscriptionFee);
             paymentService.InSequence(paymentSequence).Setup(m => m.SpecifyAmount(Person.SubscriptionFee));
             paymentService.InSequence(paymentSequence).Setup(m => m.ConfirmPayment());
+            paymentService.InSequence(paymentSequence).Setup(m => m.SuccessFul()).Returns(true);
 
             var paymentServiceMock = paymentService.Object;
 
@@ -72,8 +74,10 @@ namespace DatesAndStuff.Tests
             // Assert
             result.Should().BeTrue();
             paymentService.Verify(m => m.StartPayment(), Times.Once);
+            paymentService.Verify(m => m.GetBalance(), Times.Once);
             paymentService.Verify(m => m.SpecifyAmount(Person.SubscriptionFee), Times.Once);
             paymentService.Verify(m => m.ConfirmPayment(), Times.Once);
+            paymentService.Verify(m => m.SuccessFul(), Times.Once);
         }
 
         [Test]
@@ -81,15 +85,22 @@ namespace DatesAndStuff.Tests
         public void TestPaymentService_MockWithAutodata(Person sut, Mock<IPaymentService> paymentService)
         {
             // Arrange
-
+    
+            paymentService.Setup(m => m.StartPayment());
+            paymentService.Setup(m => m.GetBalance()).Returns(Person.SubscriptionFee);
+            paymentService.Setup(m => m.SpecifyAmount(Person.SubscriptionFee));
+            paymentService.Setup(m => m.ConfirmPayment());
+            paymentService.Setup(m => m.SuccessFul()).Returns(true);
             // Act
             bool result = sut.PerformSubsriptionPayment();
 
             // Assert
             result.Should().BeTrue();
             paymentService.Verify(m => m.StartPayment(), Times.Once);
+            paymentService.Verify(m => m.GetBalance(), Times.Once);
             paymentService.Verify(m => m.SpecifyAmount(Person.SubscriptionFee), Times.Once);
             paymentService.Verify(m => m.ConfirmPayment(), Times.Once);
+            paymentService.Verify(m => m.SuccessFul(), Times.Once);
         }
     }
 }
