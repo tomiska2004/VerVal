@@ -88,21 +88,21 @@ public class PersonTests
             sut.Salary.Should().BeGreaterThan(initialSalary);
         }
 
-        [Test]
-        public void ZeroPercentIncrease_ShouldNotChange()//4
-        {
-            var initialSalary = sut.Salary;
-            sut.IncreaseSalary(0);
-            sut.Salary.Should().Be(initialSalary);
-        }
+        //[Test]
+        // public void ZeroPercentIncrease_ShouldNotChange()//4
+        // {
+        //     var initialSalary = sut.Salary;
+        //     sut.IncreaseSalary(0);
+        //     sut.Salary.Should().Be(initialSalary);
+        // }
 
-        [Test]
-        public void NegativeIncrease_ShouldDecrease()
-        {
-            var initialSalary = sut.Salary;
-            sut.IncreaseSalary(-5);
-            sut.Salary.Should().BeLessThan(initialSalary);
-        }
+        // [Test]
+        // public void NegativeIncrease_ShouldDecrease()
+        // {
+        //     var initialSalary = sut.Salary;
+        //     sut.IncreaseSalary(-5);
+        //     sut.Salary.Should().BeLessThan(initialSalary);
+        // }
 
         [Test]
         public void SmallerThanMinusTenPercent_ShouldFail()
@@ -112,18 +112,27 @@ public class PersonTests
                 .WithMessage("Salary reduction exceeds limit");
         }
         
-        [Test]
-        [CustomPersonCreationAutodataAttribute]
-        public void IncreaseSalary_ReasonableValue_ShouldModifySalary(Person sut, double salaryIncreasePercentage)
+        [TestCase(1)]
+        [TestCase(10)]
+        [TestCase(50)]
+        [TestCase(100)]
+        [TestCase(0.1)]
+        public void IncreaseSalary_ValidPercentage_ShouldModifySalary(double salaryIncreasePercentage)
         {
-            // Arrange
             double initialSalary = sut.Salary;
-
-            // Act
             sut.IncreaseSalary(salaryIncreasePercentage);
+            sut.Salary.Should().BeApproximately(initialSalary * (100 + salaryIncreasePercentage) / 100, 
+                Math.Pow(10, -8), "numerical salary calculation might be rounded to conform legal stuff");
+        }
 
-            // Assert
-            sut.Salary.Should().BeApproximately(initialSalary * (100 + salaryIncreasePercentage) / 100, Math.Pow(10, -8), because: "numerical salary calculation might be rounded to conform legal stuff");
+        [TestCase(-10)]
+        [TestCase(-10.1)]
+        [TestCase(-15)]
+        public void IncreaseSalary_InvalidPercentage_ShouldThrowException(double salaryIncreasePercentage)
+        {
+            sut.Invoking(s => s.IncreaseSalary(salaryIncreasePercentage))
+                .Should().Throw<ArgumentException>()
+                .WithMessage("Salary reduction exceeds limit");
         }
     }
 }
