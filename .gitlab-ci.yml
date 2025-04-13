@@ -13,18 +13,14 @@ build_project:
     - dotnet restore
     - dotnet build --no-restore --configuration Release
 
-run_tests_and_generate_coverage:
+test_with_coverage:
   image: mcr.microsoft.com/dotnet/sdk:8.0
   stage: test
-  needs:
-    - job: build_project  # Ellenőrizze, hogy a build sikeres volt-e
   script:
-    - dotnet tool install --global dotnet-reportgenerator-globaltool
-    - dotnet test --configuration Release --collect:"Code Coverage" --results-directory /builds/Nandor01/verval/test-results || true
-    - export PATH="$PATH:/root/.dotnet/tools"
-    - if [ -d "/builds/Nandor01/verval/test-results" ]; then reportgenerator -reports:/builds/Nandor01/verval/test-results/**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html; else echo "No coverage data found"; fi
+    - dotnet test --no-restore --configuration Release --collect:"XPlat Code Coverage" || true
+    - reportgenerator -reports:**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html
   artifacts:
     paths:
-      - coverage-report/
+      - coverage-report
     expire_in: 1 week
 
