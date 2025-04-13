@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace DatesAndStuff
 {
-    public class Employer {
-
+    public class Employer
+    {
         string taxId;
         string address;
         string ownername;
@@ -29,5 +29,30 @@ namespace DatesAndStuff
         {
             return new Employer(taxId, address, ownername, new List<int>(activityDomains));
         }
+    }
+}
+
+
+// class Test {
+//     private int MyValue = 5;
+//     private int _myField = 5;
+//
+//     public int GetValue()
+//     {_myField=7;
+//             MyValue = 0; return _myField;
+//     } // warning: "use 'this.myField'"
+//     public int GetValue2() {_myField=7;
+//             //MyValue = 0;
+//             return MyValue;
+//     }
+//
+// }
+internal class Test
+{
+    private int value = 3;
+
+    public int GetValue() 
+    {
+        return value; // Itt warning kell legyen: nincs "this."
     }
 }
