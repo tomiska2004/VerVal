@@ -21,7 +21,7 @@ run_tests_and_generate_coverage:
   script:
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - dotnet test --configuration Release --collect:"Code Coverage" --results-directory test-results || true  # Ha a tesztek hibát dobnak, akkor is folytassa
-    - export PATH="$PATH:/root/.dotnet/tools"net/tools"
+    - export PATH="$PATH:/root/.dotnet/tools"
     - if [ -d "test-results" ]; then reportgenerator -reports:test-results/**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html; else echo "No coverage data found"; fi
   artifacts:
     paths:
