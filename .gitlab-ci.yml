@@ -22,7 +22,7 @@ run_tests_and_generate_coverage:
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - dotnet test --configuration Release --collect:"Code Coverage" --results-directory /builds/Nandor01/verval/test-results || true
     - export PATH="$PATH:/root/.dotnet/tools"
-    - if [ -d "test-results" ]; then reportgenerator -reports:test-results/**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html; else echo "No coverage data found"; fi
+    - if [ -d "/builds/Nandor01/verval/test-results" ]; then reportgenerator -reports:/builds/Nandor01/verval/test-results/**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html; else echo "No coverage data found"; fi
   artifacts:
     paths:
       - coverage-report/
