@@ -1,5 +1,6 @@
 stages:
   - build
+  - test
 
 variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
@@ -12,3 +13,14 @@ build_project:
     - dotnet restore
     - dotnet build --no-restore --configuration Release
 
+run_tests_and_generate_coverage:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  stage: test
+  script:
+    - dotnet tool install --global dotnet-reportgenerator-globaltool
+    - dotnet test --configuration Release --collect:"Code Coverage" --results-directory test-results
+    - reportgenerator -reports:test-results/**/coverage.cobertura.xml -targetdir:coverage-report -reporttypes:Html
+  artifacts:
+    paths:
+      - coverage-report/
+    expire_in: 1 week
