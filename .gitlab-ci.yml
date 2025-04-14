@@ -18,33 +18,19 @@ test_with_coverage:
   image: mcr.microsoft.com/dotnet/sdk:8.0
   stage: test
   script:
-    # Futtatjuk a tesztet a kódlefedettség gyűjtésével
     - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR || true
-    
-    # Telepítjük a reportgenerator eszközt
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - export PATH="$PATH:/root/.dotnet/tools"
-    
-    # Debug: Ellenőrizzük, hogy milyen fájlok keletkeztek
     - echo "DEBUG: Generated files:"
     - find $COVERAGE_OUTPUT_DIR
-    
-    # A cobertura.xml fájl keresése
     - REPORT_FILE=$(find $COVERAGE_OUTPUT_DIR -name 'coverage.cobertura.xml' | head -n 1)
-    
-    # Ha nincs fájl, hibát jelezünk
     - |
       if [ -z "$REPORT_FILE" ]; then
         echo "ERROR: Coverage XML not found!"
         exit 1
       fi
-      
       echo "Using coverage report: $REPORT_FILE"
-      
-      # HTML jelentés generálása
       reportgenerator -reports:$REPORT_FILE -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
-    
-    # Debug: Ellenőrizzük a HTML jelentést
     - echo "DEBUG: Report files generated:"
     - find $COVERAGE_OUTPUT_DIR/html
 
