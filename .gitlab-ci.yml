@@ -19,6 +19,8 @@ test_with_coverage:
   stage: test
   script:
     - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR || true
+    - dotnet tool install --global dotnet-reportgenerator-globaltool
+    - export PATH="$PATH:/root/.dotnet/tools"
     - reportgenerator -reports:$COVERAGE_OUTPUT_DIR/**/coverage.cobertura.xml -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
   artifacts:
     paths:
