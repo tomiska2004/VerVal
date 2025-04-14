@@ -21,21 +21,30 @@ test_with_coverage:
     - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR || true
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - export PATH="$PATH:/root/.dotnet/tools"
+    
+    # Debug: Ellenőrizzük a generált fájlokat
+    - echo "DEBUG: Generated files:"
+    - find $COVERAGE_OUTPUT_DIR
+    
+    # Fájlkeresés a cobertura.xml fájlokhoz
+    - REPORT_FILE=$(find $COVERAGE_OUTPUT_DIR -name 'coverage.cobertura.xml' | head -n 1)
+    
+    # Ha nem találunk coverage fájlt, hiba
     - |
-      echo "DEBUG: Generated files:"
-      find $COVERAGE_OUTPUT_DIR
-
-      REPORT_FILE=$(find $COVERAGE_OUTPUT_DIR -name 'coverage.cobertura.xml' | head -n 1)
       if [ -z "$REPORT_FILE" ]; then
         echo "ERROR: Coverage XML not found!"
         exit 1
       fi
-
+      
       echo "Using coverage report: $REPORT_FILE"
+      
+      # HTML jelentés generálása a cobertura.xml-ből
       reportgenerator -reports:$REPORT_FILE -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
+      
+    # Debug: Ellenőrizzük a jelentéseket
+    - echo "DEBUG: Report files generated:"
+    - find $COVERAGE_OUTPUT_DIR/html
 
-      echo "DEBUG: Report files generated:"
-      find $COVERAGE_OUTPUT_DIR/html
   artifacts:
     paths:
       - $COVERAGE_OUTPUT_DIR/html
