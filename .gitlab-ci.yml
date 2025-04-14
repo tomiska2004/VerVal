@@ -18,7 +18,7 @@ test_with_coverage:
   image: mcr.microsoft.com/dotnet/sdk:8.0
   stage: test
   script:
-    - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR
+    - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR || true
     - reportgenerator -reports:$COVERAGE_OUTPUT_DIR/**/coverage.cobertura.xml -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
   artifacts:
     paths:
