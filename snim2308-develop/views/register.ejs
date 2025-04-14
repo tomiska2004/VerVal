@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regisztráció</title>
+    <script src="client.js" defer></script>
+</head>
+<body>
+    <%- include('header.ejs') %>
+
+    <h1>Regisztráció</h1>
+    <form action="/register" method="POST">
+        <input type="text" name="username" placeholder="Felhasználónév" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Jelszó" required>
+        <button type="submit">Regisztráció</button>
+    </form>
+
+    <% if (typeof error !== 'undefined') { %>
+        <p><%= error %></p>
+    <% } %>
+</body>
+</html>

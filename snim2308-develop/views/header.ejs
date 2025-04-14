@@ -1,0 +1,11 @@
+<div id="header">
+    <% if (currentUser) {  %>
+        <p>Bejelentkezve: <%= currentUser.username %></p>
+        <form action="/logout" method="POST">
+            <button type="submit">Kijelentkezés</button>
+        </form>
+    <% } else { %>
+        <a href="/login">Bejelentkezés</a>
+        <a href="/register">Regisztráció</a>
+    <% } %>
+</div>
