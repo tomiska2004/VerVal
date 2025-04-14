@@ -21,7 +21,14 @@ test_with_coverage:
     - dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage" --results-directory $COVERAGE_OUTPUT_DIR || true
     - dotnet tool install --global dotnet-reportgenerator-globaltool
     - export PATH="$PATH:/root/.dotnet/tools"
-    - reportgenerator -reports:$COVERAGE_OUTPUT_DIR/**/coverage.cobertura.xml -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
+    - echo "DEBUG: Generated files:"
+    - find $COVERAGE_OUTPUT_DIR
+    - REPORT_FILE=$(find $COVERAGE_OUTPUT_DIR -name 'coverage.cobertura.xml' | head -n 1)
+    - if [ -z "$REPORT_FILE" ]; then echo "ERROR: Coverage XML not found!" && exit 1; fi
+    - echo "Using coverage report: $REPORT_FILE"
+    - reportgenerator -reports:$REPORT_FILE -targetdir:$COVERAGE_OUTPUT_DIR/html -reporttypes:Html
+    - echo "DEBUG: Report files generated:"
+    - find $COVERAGE_OUTPUT_DIR/html
   artifacts:
     paths:
       - $COVERAGE_OUTPUT_DIR/html
