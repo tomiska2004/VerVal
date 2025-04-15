@@ -11,7 +11,9 @@ check:
       paths:
         - node_modules/
 
-image: gradle:8.10.0-jdk17-jammy
+image:
+  name: sonarsource/sonar-scanner-cli:11
+  entrypoint: [""]
 
 variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
@@ -32,7 +34,8 @@ build-sonar:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
 
-  script: gradle sonar
+  script:
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
