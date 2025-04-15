@@ -1,0 +1,11 @@
+plugins {
+  id "org.sonarqube" version "6.0.1.5171"
+}
+
+sonar {
+  properties {
+    property "sonar.projectKey", "Nandor01_verval_715d4eeb-73ab-4e95-b7dd-693d681ee44d"
+    property "sonar.projectName", "VerVal"
+    property "sonar.qualitygate.wait", true
+  }
+}
