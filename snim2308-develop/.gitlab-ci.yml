@@ -11,6 +11,7 @@ check:
       paths:
         - node_modules/
 
+
 image:
   name: sonarsource/sonar-scanner-cli:11
   entrypoint: [""]
