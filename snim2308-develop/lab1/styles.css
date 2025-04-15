@@ -1,0 +1,162 @@
+/* 1 */
+body {
+    background-image: url('background.jpg'); /* hatterkep */
+    background-repeat: repeat-x;
+    background-position: center top;
+    background-attachment: scroll;
+    background-color: rgba(201, 209, 210, 0.8);
+}
+
+/* 2 */
+p, em {
+    color: #3366cc; /* kek */
+    font-family: 'Arial', sans-serif; 
+    font-size: 16px;
+}
+
+/* h2 */
+h2 {
+    color: #3366cc; /* kek */
+    font-family: 'Arial', sans-serif; 
+    font-size: 24px; 
+    
+}
+/* 3 */
+
+h1, h1.elem2 {
+    color: #0008e8; /* kek */
+    font-family: 'Arial', sans-serif; 
+    font-size: 73px; 
+    text-align: center;
+}
+h1.elem1 {
+    color: #ff0000; /* piros */
+    font-family: 'Helvetica', sans-serif; 
+    font-size: 32px; 
+    text-align: center;
+}
+
+
+/* 4 */
+.general-style {
+    color: #333; 
+    font-family: 'Verdana', sans-serif;
+    font-size: 18px; 
+    font-weight: normal; 
+    font-style: normal; 
+    text-align: left;
+}
+/* 5 */
+a   {
+    color: #3366cc; 
+    text-decoration: none; 
+}
+
+/* eger folott */
+a:hover {
+    color: #ff6600; 
+    font-style: italic; 
+}
+
+/* kat*/
+a:active {
+    color: #990000; 
+    font-weight: bold; 
+}
+
+/* ha meglattuk mar */
+a:visited {
+    color: #663399; 
+    text-decoration: underline; 
+}
+
+a.m {
+    color: #afdc0d; 
+    text-decoration: none; 
+}
+
+/* eger folott */
+a.m:hover {
+    color: #ff6600; 
+    font-style: italic; 
+}
+
+/* kat*/
+a.m:active {
+    color: #0cd27c; 
+    font-weight: bold; 
+}
+
+/* ha meglattuk mar */
+a.m:visited {
+    color: #d8163d; 
+    text-decoration: underline; 
+}
+/* 6 */
+h2 + p {
+    text-align: center; 
+    color: #70a93e;
+    font-size: 25px; 
+}
+
+/* 7*/
+div {
+    border: 2px dashed black; /* Keret szaggatott vonallal */
+    padding: 10px; 
+    text-align: center;
+}
+/* 8n */
+td.first-column {
+    text-align: left; 
+}
+td:not(.first-column) {
+    text-align: right; 
+}
+
+/* 9*/
+.stairs {
+   
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+} 
+
+.stair-step:nth-child(n+1) {
+    width: 50px; 
+    height: 50px; 
+    margin-bottom: 10px;
+    text-align: center;
+    background-color: #0008e8;
+   
+}
+.stair-step:nth-child(n+2) {
+    width: 75px; 
+    height: 50px; 
+    margin-bottom: 10px;
+    text-align: center;
+    background-color: #427a68;
+   
+}
+.stair-step:nth-child(n+3) {
+    width: 100px; 
+    height: 50px; 
+    margin-bottom: 10px;
+    text-align: center;
+    background-color: #95162b;
+   
+}
+/* 10 */
+@media only screen and (max-width: 600px) {
+    .stairs {
+        flex-direction: column; 
+    }
+
+    .stair-step:nth-child(n) {
+        width: 100%; 
+    }
+}
+nav{
+    background-color: #fc0303;
+    border-radius: 25px; 
+    padding: 10px; 
+}
