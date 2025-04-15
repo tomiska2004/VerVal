@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vonattársaság - Járatok</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="styles.css">
+    <script src="client.js" defer></script>
+</head>
+<body>
+    <%- include('header.ejs') %>
+
+    <h1>Járatok</h1>
+    <!-- Keresési űrlap -->
+    <form action="/jaratok" method="GET">
+        <input type="text" name="from" placeholder="Indulás helye" required>
+        <input type="text" name="to" placeholder="Érkezés helye" required>
+        <input type="number" name="minPrice" placeholder="Minimum ár" required>
+        <input type="number" name="maxPrice" placeholder="Maximum ár" required>
+        <button type="submit">Keresés</button>
+    </form>
+    <!-- Járatok listája -->
+    <table>
+        <thead>
+            <tr>
+                <th>Indulás helye</th>
+                <th>Érkezés helye</th>
+                <th>Indulás időpontja</th>
+                <th>Érkezés időpontja</th>
+            </tr>
+        </thead>
+        <tbody id="jaratok-lista">
+            <% jaratok.forEach(jarat => { %>
+                <tr data-jaratid="<%= jarat.id %>">
+                    <td><%= jarat.from_station %></td>
+                    <td><%= jarat.to_station %></td>
+                    <td><%= jarat.departure_time %></td>
+                    <td><%= jarat.arrival_time %></td>
+                    <td><a href="/foglalasok?jaratId=<%= jarat.id %>">Foglalások</a></td>
+                    <td>
+                        <% if (user && user.role === 'admin') { %>
+                            <button class="torles-btn2" >Törlés</button>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% if (user && user.role === 'admin') { %>
+        <a href="/index">Beszúrás</a>
+      <% } %>
+
+</body>
+</html>
