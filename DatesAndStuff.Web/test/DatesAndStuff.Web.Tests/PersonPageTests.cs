@@ -179,6 +179,36 @@ namespace DatesAndStuff.Web.Tests
             Assert.IsTrue(errorMessage.Text.Contains("The specified percentag should be between -10 and infinity."),
                 "Error message does not contain expected text.");
         }
+        
+        
+        
+        
+        [Test]
+        public void Person_SalaryIncrease_ShouldNotUpdateSalary_ForNegativePercentage()
+        {
+            driver.Navigate().GoToUrl(BaseURL);
+            driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
+
+            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(8));
+
+            var salaryLabelLocator = By.XPath("//*[@data-test='DisplayedSalary']");
+            var initialSalaryElement = TryFindVisibleElement(wait, salaryLabelLocator);
+            var initialSalary = double.Parse(initialSalaryElement.Text);
+
+            var inputLocator = By.XPath("//*[@data-test='SalaryIncreasePercentageInput']");
+            var input = RetryFindElement(wait, inputLocator);
+            input.Clear();
+            input.SendKeys("-20");
+
+            var submitButtonLocator = By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']");
+            var submitButton = RetryFindElement(wait, submitButtonLocator);
+            submitButton.Click();
+
+            var updatedSalaryElement = TryFindVisibleElement(wait, salaryLabelLocator);
+            var updatedSalary = double.Parse(updatedSalaryElement.Text);
+
+            updatedSalary.Should().BeApproximately(initialSalary, 0.001);
+        }
 
         private IWebElement RetryFindElement(WebDriverWait wait, By locator)
         {
@@ -207,6 +237,10 @@ namespace DatesAndStuff.Web.Tests
                 return wait.Until(ExpectedConditions.ElementIsVisible(locator));
             }
         }
+
+        
+        
+
 
 
         private bool IsElementPresent(By by)
