@@ -107,50 +107,46 @@ namespace DatesAndStuff.Web.Tests
             driver.Navigate().GoToUrl(BaseURL);
             driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
 
-           
+
             var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(8));
 
-            
+
             var inputLocator = By.XPath("//*[@data-test='SalaryIncreasePercentageInput']");
 
-            IWebElement input = null; 
+            IWebElement input = null;
 
             try
             {
-                
                 input = wait.Until(ExpectedConditions.ElementToBeClickable(inputLocator));
 
-                
+
                 input.Clear();
                 input.SendKeys(percentage.ToString());
             }
             catch (StaleElementReferenceException)
             {
-                
                 input = wait.Until(ExpectedConditions.ElementToBeClickable(inputLocator));
                 input.Clear();
                 input.SendKeys(percentage.ToString());
             }
 
-            
+
             var submitButtonLocator = By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']");
 
             IWebElement submitButton = null;
 
             try
             {
-                
                 submitButton = wait.Until(ExpectedConditions.ElementToBeClickable(submitButtonLocator));
                 submitButton.Click();
             }
             catch (StaleElementReferenceException)
             {
-                
                 submitButton = wait.Until(ExpectedConditions.ElementToBeClickable(submitButtonLocator));
                 submitButton.Click();
             }
 
-            
+
             var salaryLabelLocator = By.XPath("//*[@data-test='DisplayedSalary']");
             var salaryLabel = wait.Until(ExpectedConditions.ElementIsVisible(salaryLabelLocator));
             var salaryAfterSubmission = double.Parse(salaryLabel.Text);
@@ -162,7 +158,56 @@ namespace DatesAndStuff.Web.Tests
         public void Person_SalaryIncrease_ShouldShowErrorForNegativePercentage()
         {
             
+            driver.Navigate().GoToUrl(BaseURL);
+            driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
+
+            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(15));
+
+            var inputLocator = By.XPath("//*[@data-test='SalaryIncreasePercentageInput']");
+            IWebElement input = RetryFindElement(wait, inputLocator);
+            input.Clear();
+            input.SendKeys("-20");
+
+            var submitButtonLocator = By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']");
+            IWebElement submitButton = RetryFindElement(wait, submitButtonLocator);
+            submitButton.Click();
+            
+            var errorLocator = By.CssSelector(".validation-errors");
+            IWebElement errorMessage = TryFindVisibleElement(wait, errorLocator);
+
+            Assert.IsNotNull(errorMessage, "Error message element not found!");
+            Assert.IsTrue(errorMessage.Text.Contains("The specified percentag should be between -10 and infinity."),
+                "Error message does not contain expected text.");
         }
+
+        private IWebElement RetryFindElement(WebDriverWait wait, By locator)
+        {
+            try
+            {
+                return wait.Until(ExpectedConditions.ElementToBeClickable(locator));
+            }
+            catch (StaleElementReferenceException)
+            {
+                return wait.Until(ExpectedConditions.ElementToBeClickable(locator));
+            }
+        }
+
+        private IWebElement TryFindVisibleElement(WebDriverWait wait, By locator)
+        {
+            try
+            {
+                return wait.Until(ExpectedConditions.ElementIsVisible(locator));
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return null;
+            }
+            catch (StaleElementReferenceException)
+            {
+                return wait.Until(ExpectedConditions.ElementIsVisible(locator));
+            }
+        }
+
 
         private bool IsElementPresent(By by)
         {
