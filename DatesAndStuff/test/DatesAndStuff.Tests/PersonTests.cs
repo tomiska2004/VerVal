@@ -111,7 +111,7 @@ public class PersonTests
     {
         // Arrange
         Person sut = PersonFactory.CreateTestPerson();
-        double invalidPercentage = -10;
+        double invalidPercentage = -11;
 
         // Act
         Action act = () => sut.IncreaseSalary(invalidPercentage);
