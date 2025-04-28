@@ -1,2 +1,0 @@
-# Webprogramozás laborfeladatok
-Létrehozni egy adatbázist mysql ben. Az sql file Mysql.sql néven található meg. A file elején táblák vannak létrehozva majd ay adatok beszúrva. Ezek után az index.js filet kell elinditani.

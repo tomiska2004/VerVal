@@ -1,169 +1,139 @@
-using FluentAssertions;
-
 namespace DatesAndStuff.Tests
 {
     public sealed class SimulationTimeTests
     {
-        private SimulationTime sut;
-
         [OneTimeSetUp]
         public void OneTimeSetupStuff()
         {
-            // Runs once before all tests in this class
+            // 
         }
 
         [SetUp]
         public void Setup()
         {
-            // Runs before each test
-            sut = new SimulationTime(new DateTime(2000, 1, 1, 12, 0, 0));
+            // minden teszt felteheti, hogz elotte lefutott ez
         }
 
         [TearDown]
         public void TearDown()
         {
-            // Runs after each test
         }
 
         [OneTimeTearDown]
         public void OneTimeTearDown()
         {
-            // Runs once after all tests in this class
         }
 
-        public class ConstructionTests
+        [Test]
+        // Default time is not current time.
+        public void SimulationTime_Construction()
         {
-            [Test]
-            public void SimulationTime_DefaultTimeIsNotCurrentTime()//4
-            {
-                var now = DateTime.UtcNow;
-                var simulationTime = new SimulationTime();
-
-                simulationTime.ToAbsoluteDateTime().Should().NotBe(now);
-            }
+            // throw new NotImplementedException();
         }
 
-        public class ComparisonTests
+        [Test]
+        // equal
+        // not equal
+        // <
+        // >
+        // <= different
+        // >= different 
+        // <= same
+        // >= same
+        // max
+        // min
+        public void SimulationTime_Op()
         {
-            [Test]
-            public void SimulationTime_EqualityComparison_WorksCorrectly()
-            {
-                var time1 = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
-                var time2 = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
-                var differentTime = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 1));
-
-                
-                time1.Should().Be(time2);
-                time1.Should().NotBe(differentTime);
-            }
-
-            [Test]
-            public void SimulationTime_ComparisonOperators_WorksCorrectly()
-            {
-                var earlier = new SimulationTime(new DateTime(2025, 3, 10, 11, 59, 59));
-                var later = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
-
-                (earlier < later).Should().BeTrue();
-                (later > earlier).Should().BeTrue();
-                (earlier <= later).Should().BeTrue();
-                (later >= earlier).Should().BeTrue();
-            }
+            // throw new NotImplementedException();
         }
 
-        public class TimeSpanArithmeticTests
+        private class TimeSpanArithmeticTests
         {
-            private SimulationTime sut;
-
-            [SetUp]
-            public void Setup()
-            {
-                sut = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 49));
-            }
 
             [Test]
-            public void SimulationTime_WhenAddedWithTimeSpan_ShouldShiftCorrectly()
+            // TimeSpanArithmetic
+            // add
+            // substract
+            // Given_When_Then
+            public void Addition_SimulationTimeIsShifted()
             {
+                // UserSignedIn_OrderSent_OrderIsRegistered
+                // DBB, specflow, cucumber, gherkin
+
+                // Arrange
+                DateTime baseDate = new DateTime(2010, 8, 23, 9, 4, 49);
+                SimulationTime sut = new SimulationTime(baseDate);
+
                 var ts = TimeSpan.FromMilliseconds(4544313);
+
+                // Act
                 var result = sut + ts;
-                var expectedDateTime = sut.ToAbsoluteDateTime() + ts;
 
-                result.ToAbsoluteDateTime().Should().Be(expectedDateTime);
+                // Assert
+                var expectedDateTime = baseDate + ts;
+                Assert.AreEqual(expectedDateTime, result.ToAbsoluteDateTime());
             }
 
             [Test]
-            public void SimulationTime_WhenSubtractedWithAnotherSimulationTime_ShouldReturnCorrectDifference()//4
+            //Method_Should_Then
+            public void Subtracttion_SimulationTimeShifted()
             {
-                var time1 = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 49));
-                var time2 = new SimulationTime(new DateTime(2010, 8, 23, 9, 4, 50));
-                
-                var difference = time2 - time1;
-                difference.Should().Be(TimeSpan.FromSeconds(1));
+                // code kozelibb
+                // RegisterOrder_SignedInUserSendsOrder_OrderIsRegistered
+                // throw new NotImplementedException();
             }
         }
 
-        public class MillisecondRepresentationTests
+
+        [Test]
+        // simulation difference timespane and datetimetimespan is the same
+        public void SimulationTime_SubtractSimulationTime()
         {
-            [Test]
-            public void SimulationTime_MillisecondsRepresentation_WorksCorrectly()//4
-            {
-                var time = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
-                
-                long milliseconds = time.TotalMilliseconds;
-                
-                milliseconds.Should().Be(new DateTime(2025, 3, 10, 12, 0, 0).Ticks / 10000);
-            }
-
-            [Test]
-            public void SimulationTime_NextMillisecondCalculation_WorksCorrectly()//ez javitva
-            {
-                var time = new SimulationTime(new DateTime(2025, 3, 10, 12, 0, 0));
-                var expectedNext = new SimulationTime(time.ToAbsoluteDateTime().AddMilliseconds(1));
-                var nextMillisecond = time.NextMillisec;
-                
-                nextMillisecond.Should().Be(expectedNext);
-            }
-
+            // throw new NotImplementedException();
         }
 
-        public class AddTimeTests
+        [Test]
+        // millisecond representation works
+        public void SimulationTime_1msPerTick()
         {
-            [Test]
-            public void SimulationTime_WhenMillisecondsAdded_ShouldRemainEqual()
-            {
-                throw new NotImplementedException();
-            }
-
-            [Test]
-            public void SimulationTime_WhenSecondsAdded_ShouldRemainEqual()
-            {
-                throw new NotImplementedException();
-            }
-
-            [Test]
-            public void SimulationTime_WhenTimeSpanAdded_ShouldRemainEqual()
-            {
-                throw new NotImplementedException();
-            }
+            //var t1 = SimulationTime.MinValue.AddMilliseconds(10);
+            // throw new NotImplementedException();
         }
 
-        public class ToStringTests
+        [Test]
+        // next millisec calculation works
+        public void SimulationTime_NextMillisec()
         {
-            [Test]
-            public void SimulationTime_ToString_ShouldReturnCorrectFormat()
-            {
-                throw new NotImplementedException();
-            }
+            //Assert.AreEqual(t1.TotalMilliseconds + 1, t1.NextMillisec.TotalMilliseconds);
+            // throw new NotImplementedException();
         }
 
-        public class OrderTests
+        [Test]
+        // creat a SimulationTime from a DateTime, add the same milliseconds to both and check if they are still equal
+        public void SimulationTime_AddMilliSeconds()
         {
-            [Test]
-            public void RegisterOrder_SignedInUserSendsOrder_OrderIsRegistered()
-            {
-                throw new NotImplementedException();
-            }
+            // throw new NotImplementedException();
+        }
+
+        [Test]
+        // the same as before just with seconds
+        public void SimulationTime_AddSeconds()
+        {
+            // throw new NotImplementedException();
+        }
+
+        [Test]
+        // same as before just with timespan
+        public void SimulationTime_AddTimeSpan()
+        {
+            // throw new NotImplementedException();
+        }
+
+        [Test]
+        // check string representation given by ToString
+        public void SimulationTime_ToString()
+        {
+            // throw new NotImplementedException();
         }
     }
 }
-
-

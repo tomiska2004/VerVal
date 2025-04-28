@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DatesAndStuff.Tests
+﻿namespace DatesAndStuff.Tests
 {
     internal class PersonFactory
     {
@@ -29,7 +23,7 @@ namespace DatesAndStuff.Tests
              new EmploymentInformation(
                  54,
                  new Employer("RO1234567", "Valami city valami hely", "Dagobert bacsi", new List<int>() { 6201, 7210 })),
-             new TestPaymentService(120033),
+             new TestPaymentService(),
              new LocalTaxData("4367558"),
              fp
             );

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/nandorszocs/Downloads/VerVal/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj": {}
+    "/Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj": {}
   },
   "projects": {
-    "/Users/nandorszocs/Downloads/VerVal/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj": {
+    "/Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/nandorszocs/Downloads/VerVal/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj",
+        "projectUniqueName": "/Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj",
         "projectName": "DatesAndStuff",
-        "projectPath": "/Users/nandorszocs/Downloads/VerVal/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj",
+        "projectPath": "/Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/src/DatesAndStuff/DatesAndStuff.csproj",
         "packagesPath": "/Users/nandorszocs/.nuget/packages/",
-        "outputPath": "/Users/nandorszocs/Downloads/VerVal/DatesAndStuff/src/DatesAndStuff/obj/",
+        "outputPath": "/Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/src/DatesAndStuff/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/nandorszocs/.nuget/NuGet/NuGet.Config"
@@ -38,12 +38,6 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
-          "dependencies": {
-            "coverlet.collector": {
-              "target": "Package",
-              "version": "[3.2.0, )"
-            }
-          },
           "imports": [
             "net461",
             "net462",

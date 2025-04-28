@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = DatesAndStuff.Tests
-build_property.ProjectDir = /Users/nandorszocs/Downloads/VerVal/DatesAndStuff/test/DatesAndStuff.Tests/
+build_property.ProjectDir = /Users/nandorszocs/Desktop/verval4/verval/DatesAndStuff/test/DatesAndStuff.Tests/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
