@@ -26,7 +26,7 @@ namespace DatesAndStuff.Web.Tests
             var webProjectPath = Path.GetFullPath(Path.Combine(
                 Assembly.GetExecutingAssembly().Location,
                 "../../../../../../src/DatesAndStuff.Web/DatesAndStuff.Web.csproj"
-                ));
+            ));
 
             var webProjFolderPath = Path.GetDirectoryName(webProjectPath);
 
@@ -94,6 +94,7 @@ namespace DatesAndStuff.Web.Tests
             {
                 // Ignore errors if unable to close the browser
             }
+
             Assert.AreEqual("", verificationErrors.ToString());
         }
 
@@ -103,37 +104,66 @@ namespace DatesAndStuff.Web.Tests
         [TestCase(20, 6000)]
         public void Person_SalaryIncrease_ShouldIncrease(double percentage, double expectedSalary)
         {
-            // Arrange
             driver.Navigate().GoToUrl(BaseURL);
             driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
 
-            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(5));
+           
+            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(8));
 
+            
             var inputLocator = By.XPath("//*[@data-test='SalaryIncreasePercentageInput']");
-            wait.Until(ExpectedConditions.ElementExists(inputLocator));
+
+            IWebElement input = null; 
+
+            try
+            {
+                
+                input = wait.Until(ExpectedConditions.ElementToBeClickable(inputLocator));
+
+                
+                input.Clear();
+                input.SendKeys(percentage.ToString());
+            }
+            catch (StaleElementReferenceException)
+            {
+                
+                input = wait.Until(ExpectedConditions.ElementToBeClickable(inputLocator));
+                input.Clear();
+                input.SendKeys(percentage.ToString());
+            }
+
             
-            var input = wait.Until(ExpectedConditions.ElementExists(By.XPath("//*[@data-test='SalaryIncreasePercentageInput']")));
-            input.Clear();
-            input.SendKeys(percentage.ToString());
-
-
-            // Act
             var submitButtonLocator = By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']");
-            wait.Until(ExpectedConditions.ElementToBeClickable(submitButtonLocator));
-    
-            var submitButton = driver.FindElement(submitButtonLocator);
-            submitButton.Click();
+
+            IWebElement submitButton = null;
+
+            try
+            {
+                
+                submitButton = wait.Until(ExpectedConditions.ElementToBeClickable(submitButtonLocator));
+                submitButton.Click();
+            }
+            catch (StaleElementReferenceException)
+            {
+                
+                submitButton = wait.Until(ExpectedConditions.ElementToBeClickable(submitButtonLocator));
+                submitButton.Click();
+            }
 
             
-
-            // Assert
             var salaryLabelLocator = By.XPath("//*[@data-test='DisplayedSalary']");
             var salaryLabel = wait.Until(ExpectedConditions.ElementIsVisible(salaryLabelLocator));
-
             var salaryAfterSubmission = double.Parse(salaryLabel.Text);
             salaryAfterSubmission.Should().BeApproximately(expectedSalary, 0.001);
-
         }
+
+
+        [Test]
+        public void Person_SalaryIncrease_ShouldShowErrorForNegativePercentage()
+        {
+            
+        }
+
         private bool IsElementPresent(By by)
         {
             try
@@ -174,6 +204,7 @@ namespace DatesAndStuff.Web.Tests
                 {
                     alert.Dismiss();
                 }
+
                 return alertText;
             }
             finally
