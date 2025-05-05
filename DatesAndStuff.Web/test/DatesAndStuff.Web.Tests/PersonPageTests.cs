@@ -98,7 +98,7 @@ namespace DatesAndStuff.Web.Tests
             Assert.AreEqual("", verificationErrors.ToString());
         }
 
-        // [Test]
+        [Test]
         [TestCase(5, 5250)]
         [TestCase(10, 5500)]
         [TestCase(20, 6000)]
@@ -157,7 +157,6 @@ namespace DatesAndStuff.Web.Tests
         [Test]
         public void Person_SalaryIncrease_ShouldShowErrorForNegativePercentage()
         {
-            
             driver.Navigate().GoToUrl(BaseURL);
             driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
 
@@ -171,7 +170,7 @@ namespace DatesAndStuff.Web.Tests
             var submitButtonLocator = By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']");
             IWebElement submitButton = RetryFindElement(wait, submitButtonLocator);
             submitButton.Click();
-            
+
             var errorLocator = By.CssSelector(".validation-errors");
             IWebElement errorMessage = TryFindVisibleElement(wait, errorLocator);
 
@@ -179,10 +178,8 @@ namespace DatesAndStuff.Web.Tests
             Assert.IsTrue(errorMessage.Text.Contains("The specified percentag should be between -10 and infinity."),
                 "Error message does not contain expected text.");
         }
-        
-        
-        
-        
+
+
         [Test]
         public void Person_SalaryIncrease_ShouldNotUpdateSalary_ForNegativePercentage()
         {
@@ -238,9 +235,161 @@ namespace DatesAndStuff.Web.Tests
             }
         }
 
-        
-        
 
+        [Test]
+        public void WizzAir_ShouldHaveAtLeastTwoFlights_NextWeek_TGMtoBUD()
+        {
+            var options = new ChromeOptions();
+            
+            options.AddExcludedArgument("enable-automation");
+            options.AddAdditionalOption("useAutomationExtension", false);
+            options.AddArgument("--disable-blink-features=AutomationControlled");
+
+            using var driver = new ChromeDriver(options);
+            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+
+            driver.Navigate().GoToUrl("https://wizzair.com/");
+            
+            try
+            {
+                var acceptCookiesButton = wait.Until(
+                    ExpectedConditions.ElementToBeClickable(By.Id("onetrust-accept-btn-handler")));
+                acceptCookiesButton.Click();
+            }
+            catch (WebDriverTimeoutException)
+            {
+            }
+
+
+            var oneWayRadio = wait.Until(ExpectedConditions.ElementIsVisible(
+                By.CssSelector("input[data-test='oneway']")));
+            oneWayRadio.Click();
+            
+            var fromInput =
+                wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector("input[placeholder='Origin']")));
+            fromInput.Click();
+            fromInput.SendKeys("Tirgu Mures");
+            wait.Until(ExpectedConditions.ElementToBeClickable(By.XPath("//mark[contains(text(),'Tirgu Mures')]")))
+                .Click();
+            
+            var toInput =
+                wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector("input[placeholder='Destination']")));
+            toInput.Click();
+            toInput.SendKeys("Budapest");
+            wait.Until(ExpectedConditions.ElementToBeClickable(By.XPath("//mark[contains(text(),'Budapest')]")))
+                .Click();
+
+
+            var searchButton = wait.Until(ExpectedConditions.ElementToBeClickable(
+                By.CssSelector("button[data-test='flight-search-submit']")));
+            searchButton.Click();
+            
+            string origin = "TGM";
+            string destination = "BUD";
+            string date = "2025-05-06";
+            DateTime today = DateTime.Today;
+        
+            
+            DateTime newDate = today.AddDays(7);
+
+            TestContext.WriteLine("New date: " + newDate.ToString("yyyy-MM-dd"));
+            string passengers = "1/0/0";
+
+            string directUrl =
+                $"https://wizzair.com/en-gb/booking/select-flight/{origin}/{destination}/{newDate.ToString("yyyy-MM-dd")}/null/{passengers}/null";
+            driver.Navigate().GoToUrl(directUrl);
+
+            Console.WriteLine(driver.Url);
+            TestContext.WriteLine(driver.Url);
+            
+            Console.WriteLine(driver.Url);
+            TestContext.WriteLine(driver.Url);
+            
+
+
+            TestContext.WriteLine("📅 Napokat listázzuk...");
+            try
+            {
+                Console.WriteLine("📅 Megpróbáljuk kilistázni az összes elérhető napot...");
+
+                
+                var days = wait.Until(driver =>
+                {
+                    var elements = driver.FindElements(By.CssSelector("div.column"));
+                    return elements.Count > 0 ? elements : null;
+                });
+                TestContext.WriteLine("📅 Napokat listázzuk...");
+
+                TestContext.WriteLine($"📦 Napok száma betöltve: {days.Count}");
+                
+                int activeIndex = -1;
+                for (int i = 0; i < days.Count; i++)
+                {
+                    string classAttr = days[i].GetAttribute("class") ?? "";
+
+                    TestContext.WriteLine($"🔍 Nap index: {i}, class: {classAttr}");
+
+                    if (classAttr.Contains("is-active"))
+                    {
+                        activeIndex = i;
+                        TestContext.WriteLine($"✅ Aktív nap megtalálva: index {activeIndex}");
+                        break;
+                    }
+                }
+
+                if (activeIndex == -1)
+                {
+                    throw new Exception("❌ Aktív nap nem található a listában.");
+                }
+                
+                int targetIndex = activeIndex + 7;
+
+                if (targetIndex >= days.Count)
+                {
+                    TestContext.WriteLine($"⚠️ Cél index ({targetIndex}) túlmegy a napok listáján. Csökkentés...");
+                    targetIndex = days.Count - 1;
+                }
+
+                string targetClass = days[targetIndex].GetAttribute("class") ?? "";
+                TestContext.WriteLine($"🎯 7 nappal későbbi nap index: {targetIndex}, class: {targetClass}");
+                
+                if (targetClass.Contains("is-no-flight"))
+                {
+                    targetIndex += 1;
+                    TestContext.WriteLine($"🔄 A 7. nap is aktív, lépünk 8. napra: új index: {targetIndex}");
+                }
+
+                if (targetIndex >= days.Count)
+                {
+                    throw new Exception("❌ A 7/8 nappal későbbi nap nem elérhető (index túlcsordul).");
+                }
+                
+                TestContext.WriteLine($"🖱️ Kattintás a kiválasztott napra (index: {targetIndex})...");
+                
+                
+
+                var targetDaySelector = $"div.column:nth-child({targetIndex + 1})"; // +1 mert nth-child 1-alapú
+                
+                TestContext.WriteLine("✅ Nap sikeresen kiválasztva.");
+            }
+            catch (Exception ex)
+            {
+                TestContext.WriteLine("‼️ Hiba történt a nap kiválasztása közben: " + ex.Message);
+                throw;
+            }
+            var listDivs = driver.FindElements(By.CssSelector("div[data-test*='flight-select-flight']"));
+
+            
+            if (listDivs.Count == 3)//van a szuloje is
+            {
+                Console.WriteLine("✅ SUCCESS: 2 list div found.");
+            }
+            else
+            {
+                Console.WriteLine($"❌ FAILED: Expected 1 list div, but found {listDivs.Count}.");
+                throw new Exception($"❌ FAILED: Expected 2 list div, but found {listDivs.Count}.");
+            }
+        }
 
 
         private bool IsElementPresent(By by)
