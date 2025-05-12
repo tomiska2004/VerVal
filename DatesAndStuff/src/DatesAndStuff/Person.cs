@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.CompilerServices;
 
 
 [assembly: InternalsVisibleTo("DatesAndStuff.Tests")]
@@ -33,7 +27,7 @@ namespace DatesAndStuff
 
         public readonly bool CanEatChocolate;
 
-        public const uint SubscriptionFee = 500;
+        public const double SubscriptionFee = 500;
 
         public Person(string name, EmploymentInformation employment, IPaymentService paymentService, LocalTaxData taxData, FoodPreferenceParams foodPreferenceParams)
         {
@@ -46,7 +40,6 @@ namespace DatesAndStuff
             this.CanEatLactose = foodPreferenceParams.CanEatLactose;
             this.CanEatEgg = foodPreferenceParams.CanEatEgg;
             this.CanEatChocolate = foodPreferenceParams.CanEatChocolate;
-
         }
 
         public void GotMarried(string newName)
@@ -82,17 +75,9 @@ namespace DatesAndStuff
         public bool PerformSubsriptionPayment()
         {
             PreferredPayment.StartPayment();
-            uint balance = PreferredPayment.GetBalance();
-            
-            if (balance < SubscriptionFee)
-            {
-                PreferredPayment.Cancel();
-                return false;
-            }
-            
             PreferredPayment.SpecifyAmount(SubscriptionFee);
             PreferredPayment.ConfirmPayment();
-            return PreferredPayment.SuccessFul();
+            return true;
         }
     }
 }
